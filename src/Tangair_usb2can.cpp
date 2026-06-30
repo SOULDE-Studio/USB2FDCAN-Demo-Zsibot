@@ -186,6 +186,7 @@ void Tangair_usb2can::CAN_TX_test_thread()
 {
     uint32_t tx_count = 0;
     speed_input = 0;
+    std::this_thread::sleep_for(std::chrono::microseconds(5000));
 
     for (auto &motor : USB2CAN0_CAN_Bus_1.motor_send)
     {
@@ -193,11 +194,14 @@ void Tangair_usb2can::CAN_TX_test_thread()
         motor.speed = 0.0f;
         motor.torque = 0.0f;
         motor.kp = 0.0f;
-        motor.kd = 1.0f;
+        motor.kd = 5.0f;
+    }
+    for (size_t i = 0; i < 10; i++)
+    {
+       ENABLE_ALL_MOTOR(1000);
     }
 
-    ENABLE_ALL_MOTOR(1000);
-    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    speed_input=5;
 
     while (running_)
     {
@@ -207,8 +211,15 @@ void Tangair_usb2can::CAN_TX_test_thread()
                 motor.speed = static_cast<float>(speed_input);
         }
 
+
         CAN_TX_ALL_MOTOR(1000);
         tx_count++;
+
+        if (tx_count % 100 == 0)
+        {
+            configUSBCAN(USB2CAN0_, 1, FDCAN_BRS, FDCAN_1M, FDCAN_5M);
+        }
+        
 
         if (tx_count % 1000 == 0)
         {
