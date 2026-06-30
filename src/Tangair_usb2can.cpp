@@ -214,13 +214,7 @@ void Tangair_usb2can::CAN_TX_test_thread()
 
         CAN_TX_ALL_MOTOR(1000);
         tx_count++;
-
-        if (tx_count % 100 == 0)
-        {
-            configUSBCAN(USB2CAN0_, 1, FDCAN_BRS, FDCAN_1M, FDCAN_5M);
-        }
         
-
         if (tx_count % 1000 == 0)
         {
             const auto &rx = USB2CAN0_CAN_Bus_1.motor_recieve;
