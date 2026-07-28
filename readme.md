@@ -5,7 +5,7 @@
 
 
 # 前期准备
-本程序需要与DingLab USB2FDCAN模块配合使用,注意不要买成USB2CAN，请准备好模块与模块说明书、模块SDK，`并按照说明书使用install.sh文件安装USB2FDCAN规则文件，或手动安装规则文件，安装方法：`
+本程序需要与MeowRobotics USB2FDCAN模块配合使用,注意不要买成USB2CAN，请准备好模块与模块说明书、模块SDK，`并按照说明书使用install.sh文件安装USB2FDCAN规则文件，或手动安装规则文件，安装方法：`
 1. 进入项目目录下的can文件夹
 ```bash
 cd USB2FDCAN-Demo-Zsibot/can
