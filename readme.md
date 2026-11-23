@@ -38,7 +38,7 @@ https://pan.baidu.com/s/1EwYDNQ0jMKyTSvJEEcj6aw?pwd=10ob
 # 安装
 1. 克隆仓库到本地 :
 ```bash
-git clone https://github.com/SOULDE-Studio/USB2FDCAN-Demo-Zsibot.git
+git clone https://github.com/MeowRobotics/USB2FDCAN-Demo-Zsibot.git
 ```
 2. 进入项目目录 :
 ```bash
